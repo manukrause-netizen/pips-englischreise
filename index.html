@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Pips Englischreise</title>
+<meta name="claude:search" content="Interaktive Englisch-Lernseite für die 6. Klasse Realschule in Bayern: eine Reise in sieben Etappen mit Wortschatz, Grammatik, Sprechtraining und Etappen-Check. Lernende hören Sätze, sprechen nach, führen Dialoge und sammeln Punkte, Sterne und Tagesserien. Illustriert mit einem Papageitaucher an der Küste. Auch: Vokabeltrainer, Sprachlern-Spiel, Aussprachetrainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:800;font-display:swap;src:url(fonts/lexend-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2229);--ink:light-dark(#10292f,#eaf6f7);--soft:light-dark(#4a646b,#a9c4c9);--sea:light-dark(#0b6b7f,#0f5667);--sky:light-dark(#d3eff7,#143840);--card:light-dark(#ffffff,#16343c);--line:light-dark(#b9d5dc,#33565f);--hot:light-dark(#cf3d1c,#ff7d5c);--onhot:light-dark(#ffffff,#2a0d05);--ok:light-dark(#0a6b45,#7fe0b4);--okbg:light-dark(#d3f3e3,#11402f);--no:light-dark(#a8231a,#ffab9e);--nobg:light-dark(#ffe1db,#4a1d17);--link:light-dark(#0b6b7f,#8fdcec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:20px}p{margin:.5em 0;max-width:66ch}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+.btn{background:var(--hot);color:var(--onhot);font-weight:600;border-radius:14px;padding:12px 22px}
+.alt{background:var(--card);color:var(--link);border:2px solid var(--line);font-weight:600;border-radius:14px;padding:10px 18px}
+.btn:disabled{opacity:.45;cursor:default}
+svg.i{width:22px;height:22px;fill:currentColor;vertical-align:-5px;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app">
+<style>
+header{background:var(--sea);color:#fff}header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:8px}
+nav{display:flex;gap:4px;margin-right:auto}nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600}nav a[aria-current]{background:#fff;color:#0b5767}
+#stats{display:flex;gap:16px;font-weight:600}
+@media(max-width:480px){nav a{padding:10px 8px;font-size:15px}}
+</style>
+<header><div class="in"><nav aria-label="Bereiche"><a href="#reise">Reise</a><a href="#sprechen">Sprechen</a><a href="#nachschlagen">Nachschlagen</a></nav><div id="stats"></div></div></header>
+
+<main id="v-reise">
+<style>
+.hero{position:relative;background:#8fd6ec;color:#0d2a31;overflow:hidden}
+.hero>svg{display:block;width:100%;height:clamp(270px,42vw,430px)}
+.hero .in{position:absolute;inset:0;padding-top:clamp(18px,3.5vw,44px);pointer-events:none}.hero .in>*{max-width:min(52%,480px)}
+.hero p{font-weight:600}.hero button{pointer-events:auto;background:#cf3d1c;color:#fff}
+@media(max-width:600px){.hero{display:flex;flex-direction:column-reverse}.hero>svg{height:250px}.hero .in{position:static;width:100%}.hero .in>*{max-width:100%}.hero button{max-width:none}.hero p{margin:.4em 0 .7em}}
+.unit{padding-block:28px}.unit:nth-child(even){background:var(--sky)}
+.unit .in{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.25fr);gap:12px 28px;align-items:center}
+.unit .pic{width:120px;height:120px;border-radius:26px}
+.unit p{color:var(--soft);margin:.35em 0 0}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:relative}
+.stops::before{content:"";position:absolute;left:12%;right:12%;top:36px;border-top:4px dashed var(--line)}
+.stops button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;padding:0}
+.stops b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:4px solid var(--line);color:var(--link);transition:transform .15s}
+.stops button:hover b{transform:translateY(-3px)}
+.stops .done b{background:var(--sea);border-color:var(--sea);color:#fff}.stops .next b{background:var(--hot);border-color:var(--hot);color:var(--onhot)}
+.stops b svg{width:28px;height:28px}
+.stars{display:flex;height:16px;color:var(--hot)}.stars svg{width:15px;height:15px}.stars .off{opacity:.25}
+@media(max-width:760px){.unit .in{grid-template-columns:76px minmax(0,1fr)}.unit .pic{width:76px;height:76px;border-radius:18px}.stops{grid-column:1/-1;margin-top:8px}}
+</style>
+<section class="hero">
+<svg viewBox="0 0 1000 430" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ec"/><stop offset="1" stop-color="#e2f6fa"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9db1"/><stop offset="1" stop-color="#0b6b7f"/></linearGradient></defs>
+<rect width="1000" height="430" fill="url(#sk)"/><circle cx="905" cy="70" r="38" fill="#fff6c9"/>
+<path d="M0 300C90 230 150 250 230 285S420 215 540 262 760 210 1000 250V340H0Z" fill="#b5dbe0"/>
+<path d="M0 320C120 270 210 300 330 306S560 262 680 292 880 270 1000 290V350H0Z" fill="#7dbcb9"/>
+<g fill="#5b98a4"><path d="M470 318V222l12-26 12 26v96zM500 318v-44h72v44z"/><path d="M430 318v-26h34v26z"/></g><circle cx="482" cy="238" r="8" fill="#fff"/><path d="M482 233v5h4" stroke="#0d2a31" stroke-width="1.6" fill="none"/>
+<path d="M588 318v-34h-6v-8h30v8h-6v34zM650 318v-34h-6v-8h30v8h-6v34z" fill="#5b98a4"/><path d="M606 296h44M560 306q24-26 32-30M702 306q-24-26-32-30" stroke="#5b98a4" stroke-width="4" fill="none"/>
+<rect y="316" width="1000" height="114" fill="url(#se)"/>
+<path d="M0 345q40-10 80 0t80 0 80 0 80 0M330 368q40-10 80 0t80 0 80 0" stroke="#bfe9f0" stroke-width="4" fill="none" opacity=".7"/>
+<path d="M600 430C620 372 690 350 760 352S930 366 1000 340V430Z" fill="#4b5f58"/><path d="M618 402C650 362 710 350 762 352S930 366 1000 340v20C930 384 850 372 762 372S660 380 618 402Z" fill="#7fae5a"/>
+<!-- Pip -->
+<g><path d="M772 350l-22 14h38zM832 350l-22 14h38z" fill="#f0642c"/>
+<path d="M738 250C738 160 772 118 818 118S884 170 878 250 850 356 804 356 738 330 738 250Z" fill="#1f2a30"/>
+<path d="M752 262C750 214 776 196 804 200S852 222 848 270 828 348 798 348 754 318 752 262Z" fill="#fff"/><path d="M826 206C848 220 852 250 846 284 840 326 820 346 800 348 836 330 842 262 826 206Z" fill="#d5e5e8"/>
+<path d="M866 214C900 236 906 286 884 322 872 300 862 262 866 214Z" fill="#141c20"/>
+<path d="M748 152C752 116 784 92 818 94S880 124 878 166 846 212 808 210 744 188 748 152Z" fill="#1f2a30"/>
+<path d="M756 158C758 132 778 122 796 126S822 150 818 172 796 200 780 196 754 182 756 158Z" fill="#fff"/>
+<path d="M764 142C738 138 706 150 696 174 716 190 746 194 768 186Z" fill="#f0642c"/><path d="M748 141C734 142 722 147 713 154L722 185C734 189 746 190 757 189Z" fill="#ffc94a"/><path d="M738 143l8 47" stroke="#33505a" stroke-width="7"/><path d="M698 173q32 6 68-1" stroke="#8f2d10" stroke-width="3" fill="none"/>
+<circle cx="790" cy="154" r="8" fill="#10181b"/><circle cx="787" cy="151" r="2.6" fill="#fff"/><path d="M778 144l12-7 12 8" stroke="#cf3d1c" stroke-width="3" fill="none"/>
+<path d="M752 204C776 222 836 224 868 204L870 220C838 240 778 238 750 220Z" fill="#cf3d1c"/><path d="M838 224l26 48-20 2-18-46z" fill="#a92f13"/></g>
+</svg>
+<div class="in"><h1>Pips Englischreise</h1><p id="hi"></p><button class="btn" id="go"></button></div>
+</section>
+<div id="units"></div>
+</main>
+
+<main id="v-sprechen" hidden>
+<style>
+.sec{padding-block:32px}.sec.tint{background:var(--sky)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.pick{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left}.pick:hover{border-color:var(--hot)}.pick b{display:block;font-size:18px}.pick span{color:var(--soft);font-size:15px}
+.note{border-radius:14px;background:var(--sky);padding:12px 16px}
+.sec.tint .note{background:var(--card)}
+select{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;max-width:100%}
+.talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:16px}.talk ul{margin:.6em 0;padding-left:1.2em}
+#clock{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#said{min-height:3em;background:var(--card);border-radius:12px;padding:12px;border:2px solid var(--line)}
+</style>
+<div class="sec"><div class="in"><h1>Sprechtraining</h1><p>Anhören, laut nachsprechen, antworten. Das Mikrofon zeigt dir, welche Wörter verstanden wurden.</p><p class="note" id="micnote"></p>
+<h2 style="margin-top:28px">Dialoge</h2><div class="two" id="dlgs"></div></div></div>
+<div class="sec tint"><div class="in"><h2>Lautlabor</h2><p>Laute, die im Deutschen fehlen oder anders klingen. Erst genau hinhören, dann selbst sprechen.</p><div class="two" id="labs"></div></div></div>
+<div class="sec"><div class="in"><h2>Short talk</h2><p>Eine Minute frei sprechen. Mach dir vorher kurz Notizen auf Papier.</p>
+<label for="topic">Thema </label><select id="topic"></select>
+<div class="talk"><div><h3>Satzanfänge</h3><ul id="starts"></ul></div><div><div id="clock">60</div><p><button class="btn" id="talkgo">Start</button></p><div id="said" aria-live="polite"></div></div></div></div></div>
+</main>
+
+<main id="v-nachschlagen" hidden>
+<style>
+details{border-top:2px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:2px 24px;padding-bottom:20px}
+.w{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 0}.w small{display:block;color:var(--soft);font-size:14px}
+.ear{width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--link);display:inline-grid;place-items:center;flex:none;padding:0}
+#q{width:100%;max-width:420px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 14px;margin-top:12px}
+.rule{background:var(--sky);border-radius:16px;padding:16px 18px;margin-bottom:16px}.rule ul{padding-left:1.2em;margin:.5em 0}.rule li{margin:.35em 0}
+</style>
+<div class="sec"><div class="in"><h1>Nachschlagen</h1><label for="q">Wort suchen (Deutsch oder Englisch)</label><br><input id="q" type="search" autocomplete="off"><div id="book" style="margin-top:20px"></div></div></div>
+</main>
+<footer class="in" style="padding-block:24px;color:var(--soft);font-size:14px">Inhalte orientiert am LehrplanPLUS Realschule Bayern, Englisch 6. Übungen selbst verfasst, unabhängig vom Schulbuch.</footer>
+</div>
+
+<div id="les" hidden role="dialog" aria-modal="true" aria-label="Lektion">
+<style>
+#les{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:5}
+#top{display:flex;align-items:center;gap:12px;padding-block:10px;width:100%}#bar{flex:1;height:14px;border-radius:9px;background:var(--sky);overflow:hidden}#bar i{display:block;height:100%;background:var(--sea);border-radius:9px;transition:width .3s}
+#x{width:44px;font-size:26px;line-height:1}
+#body{overflow-y:auto}#body .in{max-width:680px;padding-block:14px 28px}
+#body h2{font-size:24px;margin-bottom:16px}.q{font-size:21px;font-weight:600;margin:0 0 18px}
+.opts{display:grid;gap:10px}.opts button,.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;font-weight:600}
+.opts button.sel{border-color:var(--link);background:var(--sky)}.opts .good{border-color:var(--ok)!important;background:var(--okbg)!important}.opts .bad{border-color:var(--no)!important;background:var(--nobg)!important}
+.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.pairs .good{opacity:.45}.pairs button{overflow-wrap:break-word;hyphens:auto}
+#ans{width:100%;min-height:54px;font-size:20px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
+.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:6px 0 10px;border-bottom:3px solid var(--line);margin-bottom:16px}.pool{display:flex;flex-wrap:wrap;gap:8px}.tile{padding:8px 14px}.pool .used{visibility:hidden}
+.hear{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.sayb{font-size:25px;font-weight:600;line-height:1.4;margin:0}.sayb .g{color:var(--ok)}.sayb .r{color:var(--no);text-decoration:underline wavy 2px;text-underline-offset:5px}
+#mic{width:92px;height:92px;border-radius:50%;background:var(--hot);color:var(--onhot);display:grid;place-items:center;margin:22px auto 8px}#mic svg{width:42px;height:42px}#mic.on{animation:pu 1s infinite alternate}@keyframes pu{to{transform:scale(1.12)}}
+#ms{text-align:center;color:var(--soft);min-height:3em;margin-inline:auto}
+.msg{border-radius:18px;padding:10px 16px;margin:8px 0;width:fit-content;max-width:86%}.them{background:var(--sky);border-bottom-left-radius:4px}.me{background:var(--sea);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.cue{border:2px dashed var(--line);border-radius:16px;padding:12px 16px;margin-top:16px}
+#foot{border-top:2px solid var(--line)}#foot .in{max-width:680px;padding-block:12px max(12px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}#fb{flex:1 1 240px}#fb b{display:block}#foot.ok{background:var(--okbg);color:var(--ok)}#foot.no{background:var(--nobg);color:var(--no)}
+.end{text-align:center;padding-top:6vh}.end .stars{justify-content:center;height:64px;margin:18px 0}.end .stars svg{width:60px;height:60px}.end p{margin-inline:auto}
+</style>
+<div class="in" id="top"><button id="x" aria-label="Lektion beenden">×</button><div id="bar"><i style="width:0"></i></div></div>
+<div id="body"><div class="in" id="ex"></div></div>
+<div id="foot"><div class="in"><div id="fb" aria-live="polite"></div><button class="alt" id="skip" hidden></button><button class="btn" id="ok"></button></div></div>
+</div>
+
+<script>
+/* ===== Inhalte =====
+ v: Wörter "en|de|Beispiel"   r: Regel (HTML)
+ c: Lückensatz mit Auswahl, richtige Antwort zuerst   t: Lückensatz tippen   b: Satz bauen
+ p: Nachsprechen [en,de]   d: Dialog [Partner, deutscher Auftrag, Musterantwort]   s: Short-talk-Satzanfänge */
+const U=[
+{n:"London",g:"Simple past",col:"#cf3d1c",
+v:["sight|Sehenswürdigkeit|The Tower of London is a famous sight.","bridge|Brücke|We walked across the bridge.","capital|Hauptstadt|London is the capital of the UK.","river|Fluss|The Thames is a long river.","crowded|überfüllt|The streets were very crowded.","to queue|Schlange stehen|We had to queue for an hour.","ticket machine|Fahrkartenautomat|The ticket machine is over there.","platform|Bahnsteig|The train leaves from platform four.","return ticket|Hin- und Rückfahrkarte|I need a return ticket, please.","to change trains|umsteigen|You have to change trains at Victoria.","market stall|Marktstand|She bought a hat at a market stall.","guide|Führer/in (Person)|Our guide told us a funny story.","to miss|verpassen|Hurry up or we will miss the bus.","corner|Ecke|The café is on the corner."],
+r:"<p>Das <b>simple past</b> erzählt, was in der Vergangenheit passiert und <b>abgeschlossen</b> ist. Signalwörter: <i>yesterday, last week, two days ago, in 2024</i>.</p><ul><li>Regelmäßig: Verb + <b>-ed</b> (walk → walked, stop → stopped, try → tried)</li><li>Unregelmäßig: auswendig lernen (go → went, buy → bought, see → saw)</li><li>Verneinung: <b>didn’t</b> + Grundform: We <b>didn’t see</b> the palace.</li><li>Frage: <b>Did</b> + Person + Grundform: <b>Did</b> you <b>take</b> the bus?</li></ul>",
+c:[["We ___ to London last summer.",["went","go","have gone"],"last summer ist vorbei, also simple past: go → went."],["___ you see the Tower yesterday?",["Did","Do","Were"],"Frage im simple past: Did + Person + Grundform."],["They didn’t ___ the Underground.",["take","took","taken"],"Nach didn’t steht immer die Grundform."],["The museum ___ very interesting.",["was","were","did"],"The museum = it, also was."],["When ___ the guide arrive?",["did","was","does he"],"Fragewort + did + Person + Grundform."]],
+t:[["Two days ago we ___ (buy) a map.","bought","buy ist unregelmäßig: bought."],["The bus ___ (stop) at the corner.","stopped","Kurzer Vokal: Konsonant verdoppeln, stopped."],["I ___ (not/like) the food.","didn't like","Verneinung: didn’t + Grundform."],["Yesterday Tom ___ (see) Tower Bridge.","saw","see ist unregelmäßig: saw."]],
+b:[["Hast du gestern den Bus verpasst?","Did you miss the bus yesterday?"],["Wir sind nicht mit dem Zug gefahren.","We did not take the train."],["Sie kaufte einen Hut auf dem Markt.","She bought a hat at the market."]],
+p:[["Where is the ticket machine?","Wo ist der Fahrkartenautomat?"],["We walked across Tower Bridge.","Wir sind über die Tower Bridge gelaufen."],["Did you see the River Thames?","Hast du die Themse gesehen?"],["The streets were very crowded.","Die Straßen waren sehr voll."]],
+dn:"Am Fahrkartenschalter",
+d:[["Good morning! How can I help you?","Sage, dass du gern eine Hin- und Rückfahrkarte nach Greenwich hättest.","I would like a return ticket to Greenwich, please."],["Of course. Is it for a child or an adult?","Sage, dass sie für ein Kind ist. Frage, wie viel sie kostet.","It is for a child. How much is it?"],["It’s three pounds, please.","Gib das Geld und frage, von welchem Bahnsteig der Zug fährt.","Here you are. Which platform does the train leave from?"],["Platform two. You have to change trains at Bank.","Sage, dass du das nicht verstanden hast. Bitte um Wiederholung.","Sorry, I did not understand that. Can you say it again, please?"],["Sure! Platform two, and change trains at Bank.","Bedanke und verabschiede dich.","Thank you very much. Goodbye!"]],
+s:["London is the capital of …","Many tourists visit …","I would like to see … because …","You can travel by …","In my opinion, London is …"]},
+
+{n:"Freizeit und Charity",g:"Past progressive",col:"#7a3b8f",
+v:["spare time|Freizeit|What do you do in your spare time?","practice|Training, Probe|We have football practice on Mondays.","drums|Schlagzeug|My brother plays the drums.","audience|Publikum|The audience clapped for ten minutes.","match|Spiel (Sport)|Our team won the match.","to cheer|jubeln|The fans cheered loudly.","to take part in|teilnehmen an|Are you going to take part in the race?","charity|Wohltätigkeitsorganisation|We gave the money to a charity.","to raise money|Geld sammeln|The class wants to raise money for animals.","sponsored run|Spendenlauf|Our school organised a sponsored run.","volunteer|Freiwillige/r|She works as a volunteer on Saturdays.","suddenly|plötzlich|Suddenly it started to rain.","to fall over|hinfallen|Be careful or you will fall over.","to invite|einladen|I want to invite all my friends."],
+r:"<p>Das <b>past progressive</b> zeigt, was zu einem Zeitpunkt in der Vergangenheit <b>gerade im Gange</b> war.</p><ul><li>Bildung: <b>was / were</b> + Verb + <b>-ing</b></li><li>At five o’clock I <b>was playing</b> tennis.</li><li>Verneinung: They <b>weren’t listening</b>.</li><li>Frage: <b>Were</b> you <b>sleeping</b>?</li><li>Lange Handlung + plötzliches Ereignis: I <b>was running</b> when I <b>fell</b> over.</li></ul>",
+c:[["At six o’clock we ___ football.",["were playing","was playing","are playing"],"we → were + -ing."],["She was singing when the lights ___ out.",["went","were going","go"],"Das plötzliche Ereignis steht im simple past."],["What ___ you doing at eight last night?",["were","was","did"],"you → were."],["I ___ listening, sorry.",["wasn’t","weren’t","didn’t"],"I → was / wasn’t."],["While Ben was ___, his phone rang.",["running","run","runing"],"Kurzer Vokal: Konsonant verdoppeln, running."]],
+t:[["They ___ (dance) when I arrived.","were dancing","they → were; das -e fällt weg: dancing."],["Mia ___ (practise) the drums at five.","was practising","Mia = she → was + practising."],["We ___ (not/sleep) at ten o’clock.","weren't sleeping","weren’t + -ing."],["I was cycling when I suddenly ___ (see) Tom.","saw","Kurzes Ereignis: simple past."]],
+b:[["Hat das Publikum gejubelt (gerade)?","Was the audience cheering?"],["Ich lief gerade, als ich hinfiel.","I was running when I fell over."],["Sie sammelten gerade Geld für Tiere.","They were raising money for animals."]],
+p:[["I was playing the drums at five o’clock.","Um fünf Uhr spielte ich gerade Schlagzeug."],["What were you doing yesterday evening?","Was hast du gestern Abend gerade gemacht?"],["We raised money for a charity.","Wir haben Geld für einen guten Zweck gesammelt."],["Suddenly the audience started to cheer.","Plötzlich begann das Publikum zu jubeln."]],
+dn:"Sich verabreden",
+d:[["Hi! I called you yesterday, but you didn’t answer.","Entschuldige dich. Sage, dass du gerade Fußball gespielt hast.","Sorry, I was playing football."],["No problem. Do you want to do something on Saturday?","Stimme zu und frage, ob ihr ins Kino gehen wollt.","Yes, great idea. Do you want to go to the cinema?"],["Hmm, I don’t really like the cinema.","Schlage stattdessen vor, schwimmen zu gehen.","Then let us go swimming."],["Good idea! When shall we meet?","Schlage vor, euch um zwei Uhr an der Bushaltestelle zu treffen.","Let us meet at two o'clock at the bus stop."],["Perfect. Can I bring my sister?","Sage: Natürlich! Bis Samstag!","Of course you can. See you on Saturday!"]],
+s:["In my spare time I …","I started … when I was …","I practise … times a week.","Last year I took part in …","I like it because …"]},
+
+{n:"Schottland",g:"Vergleiche mit Adjektiven",col:"#3d6b3a",
+v:["castle|Burg, Schloss|The castle stands on a hill.","loch|See (in Schottland)|Loch Ness is a very deep loch.","island|Insel|They live on a small island.","coast|Küste|There are many birds on the coast.","valley|Tal|The village is in a green valley.","village|Dorf|Only fifty people live in the village.","sheep|Schaf|There are more sheep than people here.","bagpipes|Dudelsack|He played the bagpipes at the festival.","foggy|neblig|It was cold and foggy this morning.","view|Aussicht|The view from the top is great.","path|Weg, Pfad|Follow the path to the lake.","lonely|einsam|The farm is in a lonely place.","to climb|besteigen, klettern|We want to climb Ben Nevis.","to hike|wandern|My family loves to hike in the mountains."],
+r:"<p>So vergleichst du Personen, Orte und Dinge:</p><ul><li>Kurze Adjektive: old – old<b>er</b> – the old<b>est</b>; happy – happ<b>ier</b> – the happ<b>iest</b>; big – big<b>ger</b> – the big<b>gest</b></li><li>Lange Adjektive: <b>more</b> beautiful – the <b>most</b> beautiful</li><li>Unregelmäßig: good – <b>better</b> – the <b>best</b>; bad – <b>worse</b> – the <b>worst</b></li><li>Unterschied: Ben Nevis is higher <b>than</b> Snowdon.</li><li>Gleich: My dog is <b>as</b> big <b>as</b> a sheep.</li></ul>",
+c:[["Scotland is ___ than Wales.",["bigger","more big","the biggest"],"Kurzes Adjektiv: big → bigger than."],["This is the ___ castle in the country.",["most beautiful","beautifulest","more beautiful"],"Langes Adjektiv: the most beautiful."],["The weather today is ___ than yesterday.",["worse","badder","worst"],"bad – worse – worst."],["My bag is as heavy ___ yours.",["as","than","like"],"Gleich: as … as."],["Hiking is more exciting ___ shopping.",["than","as","then"],"Nach more … steht than (nicht then)."]],
+t:[["Ben Nevis is the ___ (high) mountain in the UK.","highest","Superlativ: the highest."],["My sister is ___ (good) at climbing than me.","better","good – better – best."],["It is ___ (foggy) here than in London.","foggier","-y wird zu -ier; das Doppel-g bleibt: foggier."],["This path is ___ (dangerous) than the other one.","more dangerous","Langes Adjektiv: more dangerous."]],
+b:[["Schottland ist kälter als England.","Scotland is colder than England."],["Das Dorf ist so klein wie eine Insel.","The village is as small as an island."],["Das ist die schönste Aussicht.","This is the most beautiful view."]],
+p:[["Loch Ness is the most famous loch in Scotland.","Loch Ness ist der berühmteste See Schottlands."],["The mountains are higher than in England.","Die Berge sind höher als in England."],["There are more sheep than people.","Es gibt mehr Schafe als Menschen."],["What a beautiful view!","Was für eine schöne Aussicht!"]],
+dn:"In der Touristeninformation",
+d:[["Hello! Welcome to Inverness. Can I help you?","Sage ja und frage, wie du zur Burg kommst.","Yes, please. How do I get to the castle?"],["Go straight on and turn left at the church.","Frage, ob es weit ist.","Is it far from here?"],["No, it’s only ten minutes on foot.","Frage, was die beste Zeit für einen Besuch ist.","What is the best time to visit it?"],["The morning is quieter than the afternoon.","Frage, ob du einen Stadtplan haben kannst.","Can I have a map, please?"],["Here you are. It’s free!","Bedanke dich und sage, dass das sehr nett ist.","Thank you, that is very kind."]],
+s:["Scotland is in the north of …","The most famous lake is …","The weather is often …","Scotland is … than Bavaria.","I would like to visit … because …"]},
+
+{n:"Medien",g:"Present perfect",col:"#1d5fa8",
+v:["message|Nachricht|I have just sent you a message.","screen|Bildschirm|The screen is broken.","headphones|Kopfhörer|Put on your headphones, please.","battery|Akku|My battery is empty.","to charge|aufladen|You have to charge your phone.","to download|herunterladen|I want to download a new app.","to upload|hochladen|Never upload photos without asking.","to delete|löschen|Can you delete that picture?","to share|teilen|Don’t share your password.","safe|sicher|Is this website safe?","stranger|Fremde/r|Never meet a stranger from the internet.","advert|Werbung, Anzeige|There is an advert before every video.","rude|unhöflich|Rude comments are not okay.","to look up|nachschlagen|You can look up the word online."],
+r:"<p>Das <b>present perfect simple</b> verbindet Vergangenheit und Gegenwart: Etwas ist <b>gerade</b> passiert oder das <b>Ergebnis</b> ist jetzt wichtig.</p><ul><li>Bildung: <b>have / has</b> + 3. Form (past participle)</li><li>I <b>have lost</b> my phone. (Jetzt ist es weg.)</li><li>She <b>has just sent</b> a message.</li><li>Verneinung: He <b>hasn’t charged</b> his phone <b>yet</b>.</li><li>Frage: <b>Have</b> you <b>finished yet</b>?</li></ul><p>Signalwörter: <i>just, already, yet, ever, never</i></p>",
+c:[["I ___ just sent you a message.",["have","has","did"],"I → have + 3. Form."],["She has ___ her password.",["forgotten","forgot","forget"],"3. Form: forget – forgot – forgotten."],["Have you charged your phone ___?",["yet","just","never"],"In Fragen steht yet am Ende."],["He ___ deleted the photo. It’s gone.",["has","have","is"],"He → has."],["We haven’t ___ the film yet.",["seen","saw","see"],"see – saw – seen."]],
+t:[["I have ___ (lose) my headphones.","lost","lose – lost – lost."],["Lea ___ (download) the app. It’s on her phone now.","has downloaded","Lea = she → has + downloaded."],["They have already ___ (write) the comment.","written","write – wrote – written."],["Oh no! I ___ (break) the screen!","have broken","break – broke – broken; I → have."]],
+b:[["Hast du die Nachricht schon gelesen?","Have you read the message yet?"],["Er hat gerade das Foto gelöscht.","He has just deleted the photo."],["Ich habe mein Handy noch nicht aufgeladen.","I have not charged my phone yet."]],
+p:[["I have just downloaded a new app.","Ich habe gerade eine neue App heruntergeladen."],["Have you charged your phone yet?","Hast du dein Handy schon aufgeladen?"],["Never share your password with strangers.","Teile dein Passwort nie mit Fremden."],["She has lost her headphones.","Sie hat ihre Kopfhörer verloren."]],
+dn:"Hilfe, mein Handy!",
+d:[["You look worried. What’s wrong?","Sage, dass du dein Handy verloren hast.","I have lost my phone."],["Oh no! Have you looked in your bag?","Sage ja, aber dort ist es nicht.","Yes, I have, but it is not there."],["Do you want to use my phone and call it?","Nimm das Angebot an und bedanke dich.","Yes, please. That is very nice of you."],["Here you are. Listen, can you hear it?","Sage ja. Es ist unter deiner Jacke!","Yes, I can hear it. It is under my jacket!"],["Great! You are so lucky.","Sage danke für die Hilfe.","Thank you for your help."]],
+s:["I use my phone to …","My favourite app is …","The internet is useful because …","But you have to be careful because …","I have never …"]},
+
+{n:"USA",g:"will und going to",col:"#b03060",
+v:["state|Bundesstaat|Texas is a very big state.","skyscraper|Wolkenkratzer|New York is full of skyscrapers.","desert|Wüste|It is hot and dry in the desert.","border|Grenze|El Paso is near the border.","huge|riesig|The Grand Canyon is huge.","flight|Flug|Our flight takes nine hours.","suitcase|Koffer|My suitcase is too heavy.","to pack|packen|I still have to pack my bag.","vacation|Ferien, Urlaub (AE)|Summer vacation is very long in the US.","subway|U-Bahn (AE)|We took the subway to Brooklyn.","locker|Spind, Schließfach|She put her books in her locker.","thunderstorm|Gewitter|There was a thunderstorm last night.","weather forecast|Wettervorhersage|The weather forecast is good.","to land|landen|The plane will land at noon."],
+r:"<p>Zwei Wege, über die Zukunft zu sprechen:</p><ul><li><b>will</b> + Grundform: <b>Vorhersage</b> (I think it <b>will be</b> sunny.) oder <b>spontaner Entschluss</b> (The bag is heavy? I<b>’ll help</b> you.)</li><li><b>am / is / are going to</b> + Grundform: <b>Plan, Absicht</b> (We <b>are going to visit</b> New York.) oder Vorhersage, für die es <b>jetzt schon Anzeichen</b> gibt (Look at the clouds! It<b>’s going to rain</b>.)</li><li>Verneinung: <b>won’t</b> / <b>isn’t going to</b></li></ul>",
+c:[["Look at those black clouds! It ___ rain.",["is going to","wills","goes to"],"Man sieht die Anzeichen schon: going to."],["We have got the tickets. We ___ fly to Boston in May.",["are going to","is going to","going to"],"Fester Plan; we → are going to."],["I think our team ___ win one day.",["will","is going","wills"],"I think + Vorhersage: will."],["The phone is ringing. – Wait, I ___ answer it!",["’ll","am","did"],"Spontaner Entschluss: will (’ll)."],["Don’t worry, it ___ hurt.",["won’t","doesn’t will","isn’t going"],"Verneinung von will: won’t."]],
+t:[["She has packed. She ___ (visit) her aunt in Texas.","is going to visit","Plan: is going to + Grundform."],["Maybe people ___ (live) on Mars in 2100.","will live","Vermutung über die Zukunft: will."],["You can’t carry that? I ___ (help) you!","will help","Spontan angeboten: will (I’ll help)."],["What ___ you going to do in New York?","are","you → are going to."]],
+b:[["Wir werden New York besuchen (Plan).","We are going to visit New York."],["Ich glaube, es wird heiß werden.","I think it will be hot."],["Wirst du mit dem Flugzeug reisen (Plan)?","Are you going to travel by plane?"]],
+p:[["We are going to fly to New York.","Wir werden nach New York fliegen."],["I think it will be sunny tomorrow.","Ich glaube, morgen wird es sonnig."],["The skyscrapers are huge.","Die Wolkenkratzer sind riesig."],["What are you going to do in the holidays?","Was hast du in den Ferien vor?"]],
+dn:"Reisepläne",
+d:[["Hi! What are you going to do in the summer?","Sage, dass ihr in die USA fliegen werdet.","We are going to fly to the USA."],["Wow! Where are you going to stay?","Sage, dass ihr bei deinem Onkel in Chicago wohnen werdet.","We are going to stay with my uncle in Chicago."],["Cool! What do you want to see?","Sage, dass du die Wolkenkratzer und den See sehen willst.","I want to see the skyscrapers and the lake."],["What will the weather be like?","Sage, dass du glaubst, dass es sehr heiß wird.","I think it will be very hot."],["Will you send me a photo?","Versprich es: Natürlich, du schickst jeden Tag eins.","Of course, I will send you one every day."]],
+s:["The USA has got fifty …","One famous city is …","I think life in the USA is …","If I can, I will visit …","First I am going to …, then …"]},
+
+{n:"Picknick und Einkaufen",g:"some/any, much/many, mine/yours",col:"#a35a00",
+v:["bottle|Flasche|I need a bottle of water.","slice|Scheibe|Would you like a slice of bread?","blanket|Decke|Let’s sit on the blanket.","basket|Korb|The apples are in the basket.","enough|genug|We have got enough food.","cheap|günstig, billig|The T-shirt was really cheap.","expensive|teuer|These shoes are too expensive.","size|Größe|What size are you?","to try on|anprobieren|Can I try on this jacket?","till|Kasse|Please pay at the till.","change|Wechselgeld|Here is your change.","receipt|Kassenbon|Keep the receipt, please.","to borrow|sich ausleihen|Can I borrow your pen?","to spend|ausgeben (Geld)|Don’t spend all your money."],
+r:"<ul><li><b>some</b>: in Aussagen und Angeboten (I’ve got <b>some</b> juice. Would you like <b>some</b> cake?)</li><li><b>any</b>: in Fragen und Verneinungen (Have you got <b>any</b> eggs? We haven’t got <b>any</b> milk.) Genauso: something / anything, somebody / anybody</li><li><b>many</b> + Zählbares (many apples), <b>much</b> + nicht Zählbares (much water); <b>a lot of</b> passt immer</li><li>Possessivpronomen <b>ohne</b> Nomen: <b>mine, yours, his, hers, ours, theirs</b>. This is my bag. It’s <b>mine</b>.</li></ul>",
+c:[["We haven’t got ___ milk.",["any","some","many"],"Verneinung: any."],["How ___ sandwiches do we need?",["many","much","any"],"Sandwiches kann man zählen: many."],["This isn’t my blanket. Is it ___?",["yours","your","you"],"Ohne Nomen: yours."],["There isn’t ___ water in the bottle.",["much","many","some"],"Wasser ist nicht zählbar: much."],["There’s ___ in my shoe! Ouch!",["something","anything","somebody"],"Aussage, ein Ding: something."]],
+t:[["That’s Emma’s basket. It’s ___.","hers","Emma = she → hers."],["Is there ___ at the door? (irgendjemand)","anybody","Frage: anybody (oder anyone)."],["This is our table. It’s ___.","ours","our → ours."],["How ___ money did you spend?","much","money ist nicht zählbar: much."]],
+b:[["Haben wir genug Flaschen?","Have we got enough bottles?"],["Die rote Jacke ist meine.","The red jacket is mine."],["Es gibt keine Äpfel im Korb.","There are not any apples in the basket."]],
+p:[["Have we got any apples?","Haben wir Äpfel?"],["How much is this jacket?","Wie viel kostet diese Jacke?"],["The blue blanket is mine.","Die blaue Decke gehört mir."],["Can I try on these shoes, please?","Kann ich bitte diese Schuhe anprobieren?"]],
+dn:"Im Kleiderladen",
+d:[["Hello, can I help you?","Sage ja, du suchst ein T-Shirt.","Yes, please. I am looking for a T-shirt."],["What size are you?","Sage, dass du Größe M (medium) hast.","I am a medium."],["How about this blue one?","Sage, dass es schön ist. Frage, ob du es anprobieren kannst.","It is nice. Can I try it on, please?"],["Sure. The changing rooms are over there. … Does it fit?","Sage, dass es perfekt ist. Frage nach dem Preis.","Yes, it is perfect. How much is it?"],["It’s twelve pounds.","Sage, dass du es nimmst.","Great, I will take it."]],
+s:["My favourite shop is …","I usually buy …","I don’t spend much money on …","For a picnic you need some …","The best picnic was …"]},
+
+{n:"Alltag",g:"Simple oder progressive?",col:"#0b6b7f",
+v:["usually|normalerweise|I usually get up at six.","at the moment|im Moment|She is busy at the moment.","while|während|I read a book while I was waiting.","to argue|streiten|My brothers argue every day.","to laugh|lachen|Why are you laughing?","to wait for|warten auf|We are waiting for the bus.","neighbour|Nachbar/in|Our neighbour has got three cats.","noise|Lärm, Geräusch|What was that noise?","to ring|klingeln|My phone started to ring.","to hurry|sich beeilen|We must hurry or we will be late.","accident|Unfall|There was an accident on our street.","to happen|passieren|What happened yesterday?","to remember|sich erinnern|I can’t remember his name.","to be right|recht haben|I think you are right."],
+r:"<p><b>Simple</b> = Gewohnheit oder abgeschlossene Handlung. <b>Progressive</b> = gerade im Gange.</p><ul><li>Gewohnheit: I usually <b>walk</b> to school. <i>(always, often, every day)</i></li><li>Gerade jetzt: Today I <b>am taking</b> the bus. <i>(now, at the moment, Look!)</i></li><li>Abgeschlossen: Yesterday I <b>walked</b> home.</li><li>War gerade im Gange: I <b>was walking</b> home when it started to rain.</li><li>Ohne -ing: <b>know, like, want, need, believe</b></li></ul>",
+c:[["Look! The neighbour’s cat ___ our tree.",["is climbing","climbs","climbed"],"Look! → passiert gerade jetzt."],["Tom usually ___ to school.",["cycles","is cycling","cycle"],"usually = Gewohnheit; he/she/it: -s."],["I was having a shower when the phone ___.",["rang","was ringing","rings"],"Plötzliches Ereignis: simple past."],["Quiet, please! The baby ___.",["is sleeping","sleeps","slept"],"Es passiert gerade."],["I ___ a new bike.",["want","am wanting","wanting"],"want steht nicht in der -ing-Form."]],
+t:[["She often ___ (watch) TV in the evening.","watches","Gewohnheit; nach -ch kommt -es."],["At the moment we ___ (wait) for the bus.","are waiting","at the moment → are + -ing."],["While I ___ (do) my homework, my brother was singing.","was doing","Im Gange: was + -ing."],["Yesterday they ___ (argue) about the computer.","argued","yesterday, abgeschlossen: argued."]],
+b:[["Mein Bruder streitet gerade mit dem Nachbarn.","My brother is arguing with the neighbour."],["Ich stehe normalerweise um sechs auf.","I usually get up at six."],["Was ist gestern passiert?","What happened yesterday?"]],
+p:[["I usually get up at half past six.","Ich stehe normalerweise um halb sieben auf."],["We are waiting for the bus at the moment.","Wir warten gerade auf den Bus."],["What was that strange noise?","Was war das für ein seltsames Geräusch?"],["I was sleeping when the phone rang.","Ich schlief gerade, als das Telefon klingelte."]],
+dn:"Zu spät zur Schule",
+d:[["You’re late! What happened?","Entschuldige dich. Sage, dass du den Bus verpasst hast.","I am sorry. I missed the bus."],["Again? When do you usually get up?","Sage, dass du normalerweise um sechs aufstehst.","I usually get up at six o'clock."],["So why did you miss the bus today?","Erkläre: Du hast gerade gefrühstückt, als der Bus kam.","I was having breakfast when the bus came."],["Did you walk to school, then?","Verneine. Sage, dass dein Nachbar dich gebracht hat.","No, my neighbour took me to school."],["All right. Please sit down.","Sage danke und dass das nicht wieder passieren wird.","Thank you. It will not happen again."]],
+s:["On a normal day I get up at …","After school I usually …","At the moment I am …","Yesterday I …","My favourite part of the day is …"]}
+];
+const LAB=[
+{n:"th",t:"Zungenspitze leicht zwischen die Zähne, dann Luft ausblasen.",w:[["three","tree"],["think","sink"],["mouth","mouse"],["thin","tin"]],p:[["I think there are three.","Ich glaube, es sind drei."],["My brother has a birthday on Thursday.","Mein Bruder hat am Donnerstag Geburtstag."]]},
+{n:"w und v",t:"w: Lippen rund wie bei „u“. v: obere Zähne auf die Unterlippe.",w:[["west","vest"],["wet","vet"],["wine","vine"],["whale","veil"]],p:[["We want to visit a village in Wales.","Wir wollen ein Dorf in Wales besuchen."],["The weather is very wet.","Das Wetter ist sehr nass."]]},
+{n:"Stimmhaftes Wortende",t:"Am Ende weich bleiben: bag endet mit einem echten g, nicht mit k.",w:[["bag","back"],["bad","bat"],["eyes","ice"],["dog","dock"]],p:[["The dog has a big bag.","Der Hund hat eine große Tasche."],["Close your eyes and count the birds.","Schließ die Augen und zähl die Vögel."]]},
+{n:"a wie in bad",t:"Mund weit öffnen, viel weiter als beim deutschen „ä“.",w:[["bad","bed"],["man","men"],["pan","pen"],["sat","set"]],p:[["The man has a black cat.","Der Mann hat eine schwarze Katze."],["That is a bad hat.","Das ist ein schlechter Hut."]]}];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC={ear:'<path d="M3 9v6h4l6 5V4L7 9zm13-1v8a5 5 0 000-8zm0-4v2a7 7 0 010 12v2a9 9 0 000-16z"/>',mic:'<path d="M12 15a4 4 0 004-4V6a4 4 0 00-8 0v5a4 4 0 004 4zm7-4h-2a5 5 0 01-10 0H5a7 7 0 006 6.9V22h2v-4.1A7 7 0 0019 11z"/>',star:'<path d="M12 2l3 6.6 7 .8-5.200 4.900 1.400 7.100L12 17.800 5.800 21.400l1.400-7.100L2 9.400l7-.8z"/>',word:'<path d="M4 4h7v16H4a2 2 0 01-2-2V6a2 2 0 012-2zm9 0h7a2 2 0 012 2v12a2 2 0 01-2 2h-7zm2 4v2h5V8zm0 4v2h5v-2z"/>',gram:'<path d="M3 3h8v4a2 2 0 104 0V3h6v7h-3a2 2 0 100 4h3v7h-7v-3a2 2 0 10-4 0v3H3v-8h3a2 2 0 100-4H3z"/>',flag:'<path d="M5 2h2v2h13l-3 5 3 5H7v8H5z"/>',fire:'<path d="M13 2c1 5 6 7 6 13a7 7 0 01-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 2-9z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const PIC=[
+'<path d="M10 78h100v8H10zM30 78V38h-4v-8h20v8h-4v40zM78 78V38h-4v-8h20v8h-4v40zM42 46h36v7H42zM10 76q14-6 20-34M110 76q-14-6-20-34" fill="#fff" stroke="#fff" stroke-width="2"/><path d="M10 98q12-7 25 0t25 0 25 0 25 0" stroke="#fff" stroke-width="5" fill="none"/>',
+'<path d="M26 56v32c0 8 15 14 34 14s34-6 34-14V56z" fill="#e8c9f1"/><ellipse cx="60" cy="56" rx="34" ry="13" fill="#fff"/><path d="M26 70l17 28 17-30 17 30 17-28" stroke="#7a3b8f" stroke-width="4" fill="none"/><path d="M20 18l34 34M100 18L66 52" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/>',
+'<path d="M0 92q30-22 60-18t60 10v36H0z" fill="#8cc06a"/><path d="M28 82V36h8v7h7v-7h8v14h18V28h8v7h7v-7h8v54z" fill="#fff"/><path d="M54 82V68a6 6 0 0112 0v14z" fill="#3d6b3a"/><path d="M77 28V12l16 6-16 6" fill="#ffd36b"/>',
+'<rect x="34" y="12" width="52" height="96" rx="9" fill="#0e2f55"/><rect x="39" y="22" width="42" height="72" fill="#cfe6ff"/><circle cx="60" cy="101" r="4" fill="#cfe6ff"/><path d="M44 32h26v14H54l-6 6v-6h-4zM76 58H54v14h12l6 6v-6h4z" fill="#1d5fa8"/>',
+'<path d="M14 104V60h18v44zM36 104V40h16v64zM56 104V34l10-22 10 22v70zM80 104V52h12v52zM96 104V68h12v36z" fill="#fff"/><path d="M41 48h6v8h-6zM41 64h6v8h-6zM63 44h6v8h-6zM63 62h6v8h-6zM20 70h6v8h-6zM100 78h4v8h-4z" fill="#b03060"/>',
+'<path d="M30 56a30 34 0 0160 0" stroke="#fff" stroke-width="7" fill="none"/><circle cx="46" cy="50" r="13" fill="#e4442a"/><circle cx="72" cy="48" r="14" fill="#8cc06a"/><path d="M18 56h84l-10 44H28z" fill="#ffe0b0"/><path d="M22 70h76M25 85h70M44 56l4 44M76 56l-4 44" stroke="#a35a00" stroke-width="4"/>',
+'<circle cx="60" cy="64" r="38" fill="#fff"/><path d="M30 30L18 42M90 30l12 12" stroke="#ffd36b" stroke-width="12" stroke-linecap="round"/><path d="M60 40v24l16 10" stroke="#0b6b7f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M34 96l-8 12M86 96l8 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'];
+U.forEach(u=>u.v=u.v.map(x=>x.split('|')));
+const LN=["Wörter","Grammatik","Sprechen","Check"],LI=["word","gram","mic","flag"];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},take=(a,n)=>shuf(a).slice(0,n);
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---- Fortschritt: lokal, zusätzlich im privaten Speicher der angemeldeten Person ---- */
+let S={xp:0,days:{},st:{},bad:{}},doc=null;
+const KEY='pip-englisch-6';
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
+const mx=(a={},b={})=>{const r={...a};for(const k in b)r[k]=Math.max(r[k]||0,+b[k]||0);return r};
+let writing=false,dirty=false;
+async function push(){if(!doc)return;if(writing){dirty=true;return}writing=true;try{await doc.set(JSON.parse(JSON.stringify(S)))}catch{}writing=false;if(dirty){dirty=false;push()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}push()};
+(async()=>{try{const c=window.claude;if(!c?.use)return;const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const d=db.doc('data/users/'+id+'/progress'),s=await d.get();
+ if(s.metadata?.fromCache&&!s.exists)return;
+ if(s.exists){const o=s.data();S={xp:Math.max(S.xp,+o.xp||0),days:mx(S.days,o.days),st:mx(S.st,o.st),bad:Object.keys(S.bad).length?S.bad:{...o.bad}}}
+ doc=d;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}home()}catch{}})();
+const streak=()=>{let n=0,o=S.days[day()]?0:-1;while(S.days[day(o)]){n++;o--}return n};
+
+/* ---- Vorlesen ---- */
+let T=null;(async()=>{try{T=await window.claude?.use?.('tts')||null}catch{}})();
+function say(t,slow){t=t.replace(/…/g,',');stopMic();
+ if(T){T.speak(t,{language:'en',rate:slow?.7:1}).catch(e=>{if(e?.code==='not_granted'){T=null;sys(t,slow)}});return}sys(t,slow)}
+function sys(t,slow){const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=slow?.6:.92;const v=y.getVoices();u.voice=v.find(x=>/en.GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;y.speak(u)}
+const hush=()=>{try{T?.stop()}catch{}window.speechSynthesis?.cancel()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.slow)});
+const hear=t=>`<div class="hear"><button class="alt" data-say="${esc(t)}">${ic('ear')} Anhören</button><button class="alt" data-say="${esc(t)}" data-slow="1">Langsam</button></div>`;
+
+/* ---- Spracherkennung ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let mic=!!SR,rec=null;
+function stopMic(){if(rec){const r=rec;rec=null;r.cancelled=true;try{r.abort()}catch{}}}
+function listen(on,done,long){hush();stopMic();const r=new SR();rec=r;r.lang='en-GB';r.interimResults=true;r.continuous=!!long;r.maxAlternatives=long?1:4;let alts=[],err='';
+ r.onresult=e=>{if(r.cancelled)return;const n=long?1:4;alts=[];for(let k=0;k<n;k++)alts.push([...e.results].map(x=>(x[k]||x[0]).transcript).join(' '));on(alts[0])};
+ r.onerror=e=>{err=e.error;if(['not-allowed','service-not-allowed','audio-capture'].includes(err)&&!r.cancelled){mic=false;micNote()}};
+ r.onend=()=>{if(r.cancelled)return;rec=null;clearTimeout(r.tm);done(alts,err)};
+ if(!long)r.tm=setTimeout(()=>{try{r.stop()}catch{}},9000);
+ try{r.start()}catch{rec=null;done([],'fail')}return r}
+function micNote(){$('micnote').textContent=mic?'Beim ersten Mal fragt der Browser nach dem Mikrofon. Danach kann die Seite kurz neu laden, du machst dann an derselben Stelle weiter. Die Auswertung zeigt nur, ob Wörter verstanden wurden. Sie ist keine Note.':'Hier ist die Mikrofon-Auswertung nicht verfügbar. Öffne die Seite im Browser (Safari oder Chrome). Bis dahin sprichst du laut mit und schätzt dich selbst ein.'}
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(\d+)(:00)?\b/g,(m,d)=>NUM[d]||d).replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/\blet's\b/g,'let us').replace(/\b(it|that|what|where|there|he|she|who|here)'s\b/g,'$1 is').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'d\b/g,' would').replace(/o'clock/g,'oclock').replace(/\bt shirt\b/g,'t-shirt').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+/* Wörter des Zielsatzes, die (in richtiger Reihenfolge) im Gehörten vorkommen */
+function align(target,heard){const a=target.split(/\s+/),A=a.map(norm).map(x=>x.split(' ')),fl=[],own=[];A.forEach((w,i)=>w.forEach(x=>{if(x){fl.push(x);own.push(i)}}));const h=norm(heard).split(' '),n=fl.length,m=h.length,D=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=fl[i]===h[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ const miss=new Set();let i=0,j=0;while(i<n){if(j<m&&fl[i]===h[j]){i++;j++}else if(j>=m||D[i+1][j]>=D[i][j+1]){miss.add(own[i]);i++}else j++}
+ return{words:a.map((w,k)=>[w,!miss.has(k)]),p:n?D[0][0]/n:0,ok:a.length-miss.size,n:a.length}}
+
+/* ---- Aufgaben ---- */
+const strip=w=>w.replace(/^to /,''),hint=w=>{const s=strip(w);return `Beginnt mit „${s[0]}“, ${s.replace(/[^a-z]/gi,'').length} Buchstaben`};
+const others=(u,w,k)=>take(U[u].v.filter(x=>x[0]!==w[0]&&x[1]!==w[1]),3).map(x=>x[k]);
+const mk={
+ en(u,i){const w=U[u].v[i];return{k:'c',h:'Was bedeutet das?',q:w[0],say:w[0],o:shuf([w[1],...others(u,w,1)]),a:w[1],ex:w[2],w:u+'-'+i}},
+ li(u,i){const w=U[u].v[i];return{k:'c',h:'Was hörst du?',hear:w[0],o:shuf([w[0],...others(u,w,0)]),a:w[0],ex:w[0]+' = '+w[1],w:u+'-'+i}},
+ ty(u,i){const w=U[u].v[i];return{k:'t',h:'Schreibe auf Englisch',q:w[1],a:w[0],hint:hint(w[0]),ex:w[2],w:u+'-'+i}},
+ ds(u,i){const w=U[u].v[i];return{k:'b',h:'Baue den Satz, den du hörst',hear:w[2],a:w[2],w:u+'-'+i}},
+ ma(u,is){return{k:'m',h:'Finde die Paare',p:is.map(i=>U[u].v[i].slice(0,2))}},
+ gc(u,x){return{k:'c',h:'Was passt in die Lücke?',q:x[0],o:shuf(x[1]),a:x[1][0],ex:x[2],fill:1}},
+ gt(u,x){return{k:'t',h:'Ergänze die Lücke',q:x[0],a:x[1],ex:x[2],fill:1}},
+ gb(u,x){return{k:'b',h:'Baue den Satz auf Englisch',q:x[0],a:x[1]}},
+ sp(x){return{k:'s',h:'Sprich nach',a:x[0],q:x[1]}}};
+const mixV=(u,ix)=>ix.map((i,n)=>mk[['en','li','ty','en','ty','li','ds'][n%7]](u,i));
+function build(id){const [t,l]=id.split('-'),u=+t,x=U[u];
+ if(t==='dlg')return[...x2(+l)];
+ if(t==='lab'){const L=LAB[+l];return[{k:'r',h:L.n,html:`<p>${L.t}</p>`+L.w.map(p=>`<p><button class="alt" data-say="${p[0]}">${ic('ear')} ${p[0]}</button> <button class="alt" data-say="${p[1]}">${ic('ear')} ${p[1]}</button></p>`).join('')},...shuf(L.w).map(p=>{const w=p[Math.random()*2|0];return{k:'c',h:'Welches Wort hörst du?',hear:w,o:[...p],a:w,ex:''}}),...L.p.map(mk.sp)]}
+ if(t==='rep'){const k=Object.keys(S.bad).filter(k=>S.bad[k]>0).sort((a,b)=>S.bad[b]-S.bad[a]).slice(0,10);return k.map((q,n)=>mk[['en','ty','li'][n%3]](...q.split('-').map(Number)))}
+ if(l==='0'){const ix=shuf([...x.v.keys()]);return[mk.ma(u,ix.slice(0,5)),...mixV(u,ix.slice(0,7)),...mixV(u,ix.slice(7,10)),mk.ma(u,ix.slice(9,14))]}
+ if(l==='1')return[{k:'r',h:x.g,html:x.r},...take(x.c,4).map(c=>mk.gc(u,c)),...take(x.b,2).map(c=>mk.gb(u,c)),...take(x.t,3).map(c=>mk.gt(u,c))];
+ if(l==='2')return[...x.p.map(mk.sp),...x2(u)];
+ return shuf([...mixV(u,take([...x.v.keys()],5)),...take(x.c,2).map(c=>mk.gc(u,c)),...take(x.t,2).map(c=>mk.gt(u,c)),...take(x.b,1).map(c=>mk.gb(u,c)),...take(x.p,2).map(mk.sp)])}
+function x2(u){return U[u].d.map((q,i)=>({k:'d',h:U[u].dn,u,i,a:q[2]}))}
+
+/* ---- Lektion ---- */
+let L=null,sel=null,phase='';
+function start(id){const it=build(id);if(!it.length)return;L={id,it,n:0,tot:it.length,err:0,good:0};open()}
+function open(){$('les').hidden=false;$('app').inert=true;document.body.style.overflow='hidden';show()}
+function close(){stopMic();hush();L=null;$('les').hidden=true;$('app').inert=false;document.body.style.overflow='';home()}
+const foot=(c,h,b,s)=>{$('foot').className=c;$('fb').innerHTML=h;$('ok').textContent=b;$('skip').hidden=!s;if(s)$('skip').textContent=s};
+function show(){sel=null;phase='ask';stopMic();const E=$('ex'),it=L.it[L.n];$('bar').firstChild.style.width=100*L.n/L.it.length+'%';$('body').scrollTop=0;if(!it)return end();
+ foot('','','Prüfen');$('ok').disabled=true;let h=`<h2>${esc(it.h)}</h2>`;
+ if(it.hear)h+=hear(it.hear);
+ if(it.q&&it.k!=='s')h+=`<p class="q">${esc(it.q).replace('___','<span aria-label="Lücke">_____</span>')}${it.say?` <button class="ear" data-say="${esc(it.say)}" aria-label="Anhören">${ic('ear')}</button>`:''}</p>`;
+ if(it.k==='r'){E.innerHTML=h+`<div class="rule">${it.html}</div>`;phase='go';foot('','','Weiter');$('ok').disabled=false}
+ if(it.k==='c'){E.innerHTML=h+`<div class="opts">${it.o.map(o=>`<button>${esc(o)}</button>`).join('')}</div>`;E.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{if(phase!=='ask')return;E.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=it.o[i];$('ok').disabled=false})}
+ if(it.k==='t'){E.innerHTML=h+`<label for="ans">${esc(it.hint||'Deine Antwort')}</label><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en">`;const a=$('ans');a.oninput=()=>{sel=a.value;$('ok').disabled=!sel.trim()};a.focus({preventScroll:true})}
+ if(it.k==='b'){const w=shuf(it.a.replace(/[.!?]$/,'').split(' '));let c=[];E.innerHTML=h+'<div class="slot" aria-label="Dein Satz"></div><div class="pool"></div>';const dr=()=>{E.querySelector('.slot').innerHTML=c.map(i=>`<button class="tile" data-i="${i}">${esc(w[i])}</button>`).join('');E.querySelector('.pool').innerHTML=w.map((x,i)=>`<button class="tile ${c.includes(i)?'used':''}" data-i="${i}">${esc(x)}</button>`).join('');sel=c.map(i=>w[i]).join(' ');$('ok').disabled=c.length!==w.length};dr();
+  E.querySelector('.slot').onclick=e=>{const b=e.target.closest('button');if(b&&phase==='ask'){c=c.filter(i=>i!=b.dataset.i);dr()}};E.querySelector('.pool').onclick=e=>{const b=e.target.closest('button');if(b&&phase==='ask'&&!c.includes(+b.dataset.i)){c.push(+b.dataset.i);dr()}}}
+ if(it.k==='m')pairs(it,h);
+ if(it.k==='s'||it.k==='d')speak(it,h);
+ if(it.hear)say(it.hear)}
+function pairs(it,h){const E=$('ex'),a=shuf(it.p.map((p,i)=>[p[0],i])),b=shuf(it.p.map((p,i)=>[p[1],i]));let pick=null,left=it.p.length,bad=0;
+ E.innerHTML=h+`<div class="opts pairs">${a.map((x,i)=>`<button data-s="0" data-i="${x[1]}" lang="en">${esc(x[0])}</button><button data-s="1" data-i="${b[i][1]}">${esc(b[i][0])}</button>`).join('')}</div>`;
+ E.querySelector('.pairs').onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;if(t.dataset.s==='0')say(t.textContent);
+  if(!pick||pick.dataset.s===t.dataset.s){pick?.classList.remove('sel');pick=t;t.classList.add('sel');return}
+  const p=pick;pick=null;p.classList.remove('sel');if(p.dataset.i===t.dataset.i){for(const x of[p,t]){x.classList.add('good');x.disabled=true}if(!--left){L.good++;if(bad>2)L.err++;phase='go';foot('ok','<b>Alle Paare gefunden!</b>','Weiter');$('ok').disabled=false}}
+  else{bad++;for(const x of[p,t]){x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),500)}}}}
+function speak(it,h){const E=$('ex');let tries=0;
+ if(it.k==='s')h+=`<p class="sayb" id="tg" lang="en">${esc(it.a)}</p><p>${esc(it.q)}</p>`+hear(it.a);
+ else{const d=U[it.u].d;for(let i=0;i<it.i;i++)h+=`<div class="msg them" lang="en">${esc(d[i][0])}</div><div class="msg me" lang="en">${esc(d[i][2])}</div>`;
+  h+=`<div class="msg them" lang="en">${esc(d[it.i][0])} <button class="ear" data-say="${esc(d[it.i][0])}" aria-label="Anhören">${ic('ear')}</button></div><div class="cue"><b>Du bist dran:</b> ${esc(d[it.i][1])}<p class="sayb" id="tg" lang="en" hidden>${esc(it.a)}</p><div class="hear" style="margin:10px 0 0"><button class="alt" id="help">Satz zeigen</button><button class="alt" data-say="${esc(it.a)}">${ic('ear')} Vorsagen</button></div></div>`}
+ E.innerHTML=h+`<button id="mic" aria-label="Aufnahme starten">${ic('mic')}</button><p id="ms" aria-live="polite"></p>`;
+ if(it.k==='d'){$('help').onclick=()=>{$('tg').hidden=false;$('help').hidden=true};say(U[it.u].d[it.i][0]);$('body').scrollTop=1e5}
+ const own=()=>{$('mic').hidden=true;$('ms').textContent=it.k==='s'?'Hör dir den Satz an und sprich ihn laut nach. Wie ging es?':'Antworte laut. Zeig dir dann den Satz und vergleiche.';phase='own';foot('','','Hat geklappt','Nochmal üben');$('ok').disabled=false};
+ if(!mic)return own();
+ $('ms').textContent='Tippe auf das Mikrofon und sprich.';foot('','','Weiter','Ohne Mikrofon');phase='mic';$('ok').disabled=true;
+ $('mic').onclick=()=>{if(phase==='go')return;if(rec){try{rec.stop()}catch{}return}$('mic').classList.add('on');$('ms').textContent='Ich höre zu …';
+  listen(t=>$('ms').textContent=t,(al,err)=>{if(!L||L.it[L.n]!==it)return;$('mic').classList.remove('on');if(!mic){own();$('ms').textContent='Das Mikrofon ist hier nicht verfügbar. '+$('ms').textContent;return}
+   if(!al.length){$('ms').textContent=err==='network'?'Die Spracherkennung braucht Internet.':'Ich habe nichts gehört. Tippe und versuch es noch einmal.';foot('','','Weiter','Ohne Mikrofon');return}
+   tries++;const b=al.map(t=>align(it.a,t)).sort((x,y)=>y.p-x.p)[0],good=b.p>=.75;$('tg').hidden=false;if($('help'))$('help').hidden=true;$('tg').innerHTML=b.words.map(w=>`<span class="${w[1]?'g':'r'}">${esc(w[0])}</span>`).join(' ');$('ms').textContent='Gehört: '+al[0];
+   if(good){phase='go';L.good++;foot('ok',`<b>${b.p===1?'Perfekt verstanden!':'Gut gesprochen!'}</b>${b.ok} von ${b.n} Wörtern erkannt`,'Weiter')}
+   else{phase='mic2';foot('',`<b>${b.ok} von ${b.n} Wörtern erkannt</b>${it.k==='d'?'Deine Antwort kann trotzdem stimmen. Vergleiche mit dem Mustersatz.':'Achte auf die unterstrichenen Wörter.'}${tries>2?' Du kannst auch weitergehen.':''}`,'Weiter')}$('ok').disabled=false})}}
+function check(){const it=L.it[L.n];let ok;if(it.k==='c')ok=sel===it.a;else{const a=norm(it.a).replace(/^to /,''),s=norm(sel).replace(/^(to|the|a|an) (?=.)/,'');ok=s===a.replace(/^(the|a|an) (?=.)/,'')||(it.a==='anybody'&&s==='anyone')}
+ if(it.k==='c')$('ex').querySelectorAll('.opts button').forEach((b,i)=>{if(it.o[i]===it.a)b.classList.add('good');else if(it.o[i]===sel)b.classList.add('bad')});
+ if(it.k==='t')$('ans').readOnly=true;
+ if(it.w){S.bad[it.w]=Math.max(0,(S.bad[it.w]||0)+(ok?-1:2));if(!S.bad[it.w])delete S.bad[it.w]}
+ const full=it.fill?it.q.replace(/___/,it.a).replace(/ ’/,'’').replace(/ \([^)]*\)/,''):it.k==='b'?it.a:it.ex&&it.w?it.ex:it.a;
+ const sayb=`<button class="ear" data-say="${esc(full)}" aria-label="Satz anhören">${ic('ear')}</button> `;
+ if(ok){L.good++;foot('ok',`<b>Richtig!</b>${sayb}${esc(it.fill||it.w?full:'')}`,'Weiter')}
+ else{L.err++;if(!it.re)L.it.push({...it,re:1});foot('no',`<b>Lösung: ${esc(it.a)}</b>${sayb}${esc(it.ex||'')}`,'Weiter')}
+ phase='go';$('ok').focus()}
+function end(){const s=L.err<2?3:L.err<5?2:1,x=10+L.good,d=day(),first=!S.days[d];S.xp+=x;S.days[d]=(S.days[d]||0)+x;if(/^\d/.test(L.id))S.st[L.id]=Math.max(S.st[L.id]||0,s);save();$('bar').firstChild.style.width='100%';
+ $('ex').innerHTML=`<div class="end"><h1>${s===3?'Brilliant!':s===2?'Well done!':'Good start!'}</h1>${stars(s)}<p class="q">+${x} Punkte</p><p>${L.err?L.err+(L.err===1?' Fehler, die Aufgabe kam':' Fehler, die Aufgaben kamen')+' am Ende noch einmal dran.':'Kein einziger Fehler.'}${first?` Serie: ${streak()} ${streak()===1?'Tag':'Tage'}.`:''}</p></div>`;phase='end';foot('','','Zur Übersicht',/^\d/.test(L.id)&&nx()?'Nächste Lektion':'');$('ok').disabled=false}
+const stars=n=>`<span class="stars" role="img" aria-label="${n} von 3 Sternen">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" fill="currentColor" class="${i>n?'off':''}">${IC.star}</svg>`).join('')}</span>`;
+$('ok').onclick=()=>{if(!L)return;if(phase==='ask')check();else if(phase==='end')close();else{if(phase==='own')L.good++;L.n++;show()}};
+$('skip').onclick=()=>{if(phase==='end'){start(nx())}else if(phase==='own'){say(L.it[L.n].a)}else{const k=mic;mic=false;show();mic=k}};
+$('x').onclick=()=>{if(phase==='end'||$('x').dataset.s||L.n===0){delete $('x').dataset.s;close()}else{$('x').dataset.s=1;$('fb').innerHTML='<b>Wirklich abbrechen?</b>Tippe noch einmal auf das × oder mach einfach weiter.';setTimeout(()=>delete $('x').dataset.s,5000)}};
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!$('ok').disabled){e.preventDefault();$('ok').click()}if(e.key==='Escape')$('x').click()});
+
+/* ---- Übersicht ---- */
+const nx=()=>{for(let u=0;u<U.length;u++)for(let l=0;l<4;l++)if(!S.st[u+'-'+l])return u+'-'+l;return''};
+function home(){const n=nx(),k=streak(),bad=Object.values(S.bad).filter(x=>x>0).length;
+ $('stats').innerHTML=`<span title="Tage in Folge">${ic('fire')} ${k} ${k===1?'Tag':'Tage'}</span><span>${ic('star')} ${S.xp} Punkte</span>`;
+ $('hi').textContent=n?(S.xp?`Weiter geht’s: ${U[n[0]].n}, ${LN[n[2]]}. Du kannst auch jede andere Lektion öffnen.`:'Sieben Etappen von London bis in die USA. Starte vorn oder dort, wo du gerade üben musst.'):'Alle Etappen geschafft! Hol dir überall drei Sterne.';
+ $('go').textContent=S.xp?'Weiterlernen':'Reise starten';$('go').dataset.go=n||'0-3';
+ $('units').innerHTML=(bad?`<section class="unit"><div class="in" style="display:flex;flex-wrap:wrap;justify-content:space-between"><div><h2>Schwierige Wörter</h2><p>${bad} ${bad===1?'Wort wartet':'Wörter warten'} auf eine Wiederholung.</p></div><button class="btn" data-go="rep-0">Wiederholen</button></div></section>`:'')+
+ U.map((x,u)=>`<section class="unit"><div class="in"><svg class="pic" viewBox="0 0 120 120" aria-hidden="true" style="background:${x.col}">${PIC[u]}</svg><div><h2>${x.n}</h2><p>${x.g}</p></div><div class="stops">${LN.map((l,i)=>{const id=u+'-'+i,s=S.st[id]||0;return`<button data-go="${id}" class="${id===n?'next':s?'done':''}"><b>${ic(LI[i])}</b>${l}${s?stars(s):'<span class="stars"></span>'}</button>`}).join('')}</div></div></section>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)start(b.dataset.go)});
+$('dlgs').innerHTML=U.map((x,i)=>`<button class="pick" data-go="dlg-${i}"><b>${x.dn}</b><span>${x.n}</span></button>`).join('');
+$('labs').innerHTML=LAB.map((x,i)=>`<button class="pick" data-go="lab-${i}"><b>${x.n}</b><span>${x.w.slice(0,2).map(p=>p.join(' / ')).join(', ')}</span></button>`).join('');
+
+/* ---- Short talk ---- */
+$('topic').innerHTML=U.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');
+const tops=()=>$('starts').innerHTML=U[$('topic').value].s.map(s=>`<li lang="en">${s}</li>`).join('');$('topic').onchange=tops;tops();
+let tk=null,txt='',cur='';
+const talkEnd=()=>{clearInterval(tk);tk=null;const c=cur;stopMic();txt=(txt+' '+c).trim();cur='';$('talkgo').textContent='Noch einmal';const n=txt?txt.split(/\s+/).length:0;$('said').textContent=n?`${n} Wörter erkannt: ${txt}`:'Geschafft! Konntest du zu jedem Satzanfang etwas sagen?'};
+$('talkgo').onclick=()=>{if(tk)return talkEnd();hush();let s=60;txt=cur='';$('clock').textContent=s;$('talkgo').textContent='Fertig';$('said').textContent='Sprich los!';
+ const go=()=>listen(t=>{cur=t;$('said').textContent=(txt+' '+t).trim()},(a,err)=>{txt=(txt+' '+cur).trim();cur='';if(tk&&mic&&(!err||err==='no-speech'))setTimeout(()=>tk&&!rec&&go(),300)},true);
+ tk=setInterval(()=>{$('clock').textContent=--s;if(s<=0)talkEnd()},1000);if(mic)go()};
+
+/* ---- Nachschlagen ---- */
+function book(){const q=$('q').value.trim().toLowerCase(),W=w=>`<div class="w"><button class="ear" data-say="${esc(w[0])}" aria-label="${esc(w[0])} anhören">${ic('ear')}</button><div><b lang="en">${esc(w[0])}</b> – ${esc(w[1])}<small lang="en">${esc(w[2])}</small></div></div>`;
+ if(q){const r=U.flatMap(u=>u.v).filter(w=>(w[0]+' '+w[1]).toLowerCase().includes(q));$('book').innerHTML=r.length?`<div class="wl">${r.map(W).join('')}</div>`:'<p>Kein Wort gefunden.</p>';return}
+ $('book').innerHTML=U.map((x,i)=>`<details ${i?'':'open'}><summary>${x.n}: ${x.g}</summary><div class="rule">${x.r}</div><div class="wl">${x.v.map(W).join('')}</div></details>`).join('')}
+$('q').oninput=book;book();
+
+function route(){const v=['reise','sprechen','nachschlagen'].includes(location.hash.slice(1))?location.hash.slice(1):'reise';for(const m of document.querySelectorAll('main'))m.hidden=m.id!=='v-'+v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tk)talkEnd()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+micNote();route();home();
+/* Laufende Lektion über ein Neuladen (z. B. nach der Mikrofon-Freigabe) retten */
+const H=window.claude?.hot;H?.snapshot?.(()=>({L:phase==='end'?null:L}));
+const boot=d=>{if(d?.L?.it&&!L){L=d.L;open()}};
+H?.ready?H.ready(boot):boot(H?.data);
+}
+</script></body></html>
